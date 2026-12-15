@@ -65,6 +65,7 @@ let p = 0;
 let manualCenter;
 let coastlines = [];
 const routeCenter = [12.1, -71.1];
+const touchGlobe = matchMedia("(pointer: coarse)");
 
 function rotateGlobe(latitude, longitude) {
   const center = manualCenter || routeCenter;
@@ -104,7 +105,8 @@ if (cx) {
 
   let drag;
   cv.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === "touch")
+      return;
     drag = { x: event.clientX, y: event.clientY, active: false };
     cv.setPointerCapture(event.pointerId);
   });
@@ -113,12 +115,6 @@ if (cx) {
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (!drag.active && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-    if (
-      !drag.active &&
-      event.pointerType === "touch" &&
-      Math.abs(dy) > Math.abs(dx)
-    )
-      return;
     drag = { x: event.clientX, y: event.clientY, active: true };
     rotateGlobe(dy * 0.35, -dx * 0.45);
   });
@@ -294,7 +290,10 @@ function tick(force = false) {
   if (force) delete cv.dataset.ready;
   const vh = innerHeight,
     j = $(".jr-in").getBoundingClientRect();
-  p = Math.max(0, Math.min(1, (vh * 0.55 - j.top) / (j.height - vh * 0.5)));
+  const progress = touchGlobe.matches
+    ? (vh * 0.82 - stage.getBoundingClientRect().top) / (vh * 0.66)
+    : (vh * 0.55 - j.top) / (j.height - vh * 0.5);
+  p = Math.max(0, Math.min(1, progress));
   if (
     cx &&
     j.top < vh &&
@@ -326,6 +325,7 @@ const go = () => {
 };
 addEventListener("scroll", go, { passive: true });
 addEventListener("resize", () => tick(true));
+touchGlobe.addEventListener("change", () => tick(true));
 motion.addEventListener("change", (event) => {
   rm = event.matches;
   mv(0, 0);
@@ -476,13 +476,17 @@ function showOpsPhase(phase, message) {
 function advanceOps(index = 0) {
   const [phase, message, delay] = opsPhases[index];
   showOpsPhase(phase, message);
-  opsTimer = setTimeout(() => advanceOps((index + 1) % opsPhases.length), delay);
+  opsTimer = setTimeout(
+    () => advanceOps((index + 1) % opsPhases.length),
+    delay,
+  );
 }
 
 function syncOpsPlayback() {
   opsPause.hidden = motion.matches;
   opsPause.textContent = opsPaused ? "Resume animation" : "Pause animation";
-  const shouldPlay = opsVisible && !document.hidden && !motion.matches && !opsPaused;
+  const shouldPlay =
+    opsVisible && !document.hidden && !motion.matches && !opsPaused;
   if (shouldPlay) {
     if (opsTimer === undefined) advanceOps();
   } else {

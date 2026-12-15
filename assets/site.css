@@ -557,14 +557,6 @@ video {
 .tl span {
   color: var(--mut);
 }
-.grad {
-  margin: 10vh 0 0;
-}
-.grad img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
 figcaption {
   color: var(--mut);
   font-size: 14px;
@@ -953,7 +945,7 @@ footer {
   border: 1px solid var(--ln);
 }
 .portrait-study img {
-  object-position: center 44%;
+  object-position: 48% 58%;
 }
 .portrait-study::after {
   display: none;
@@ -1317,5 +1309,21 @@ footer {
     grid-row: 4;
     width: 100%;
     margin-top: 20px;
+  }
+}
+
+.globe-help-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  #gl {
+    touch-action: auto;
+    cursor: auto;
+  }
+  .globe-help-desktop {
+    display: none;
+  }
+  .globe-help-touch {
+    display: inline;
   }
 }
