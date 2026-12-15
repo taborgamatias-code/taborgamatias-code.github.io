@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta
+      name="description"
+      content="Matias Taborga — IT operations, cybersecurity and automation. Based in New York City.">
+    <title>Matias Taborga — Technology, people &amp; systems</title>
+
+    <link rel="canonical" href="https://taborgamatias-code.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Matias Taborga">
+    <meta property="og:url" content="https://taborgamatias-code.github.io/">
+    <meta
+      property="og:title"
+      content="Matias Taborga — Technology, people &amp; systems">
+    <meta
+      property="og:description"
+      content="IT operations, cybersecurity and automation. Selected projects and my journey from La Paz to New York City.">
+    <meta
+      property="og:image"
+      content="https://taborgamatias-code.github.io/assets/images/social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta
+      property="og:image:alt"
+      content="Matias Taborga in a white shirt beside his name and areas of work.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta
+      name="twitter:image"
+      content="https://taborgamatias-code.github.io/assets/images/social.jpg">
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link
+      rel="preload"
+      href="assets/fonts/bodoni.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <link
+      rel="preload"
+      href="assets/fonts/instrument.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <script>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.t = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="assets/site.css">
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a
+        class="brand"
+        href="#top"
+        aria-label="MT / New York, La Paz — Matias Taborga home"
+        >MT<b> / New York, La Paz</b></a
+      >
+      <nav aria-label="Main">
+        <a href="#work">Work</a><a href="#journey">About</a
+        ><a href="#experience">Experience</a><a href="#contact">Contact</a
+        ><button id="th" type="button" hidden>Light</button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top">
+        <div class="hero-scene">
+          <figure class="hero-frame">
+            <div class="hero-image">
+              <img
+                src="assets/images/central-park-800.webp"
+                width="800"
+                height="450"
+                alt="Matias by the lake in Central Park, wearing a navy Yankees cap"
+                fetchpriority="high"
+              >
+            </div>
+            <figcaption>Central Park, New York City</figcaption>
+          </figure>
+          <div class="hero-title">
+            <h1><span>Matias</span> <span>Taborga</span></h1>
+          </div>
+          <div class="hero-note">
+            <p>IT operations, cybersecurity<br> &amp; automation.</p>
+            <p class="cap">La Paz, Bolivia → New York City</p>
+          </div>
+          <figure class="hero-workflow" aria-labelledby="workflow-title">
+            <figcaption>
+              <span id="workflow-title">StudioOps · Simulated incident</span>
+              <a href="#studio-demo" class="cap">Lab demo <span aria-hidden="true">↗</span></a>
+            </figcaption>
+            <div class="ops-map" aria-hidden="true">
+              <span class="ops-wire ops-probe"></span>
+              <span class="ops-wire ops-branch"></span>
+              <span class="ops-packet"></span>
+              <div class="ops-node ops-monitor"><i></i><span>Monitor</span></div>
+              <div class="ops-node ops-service"><i></i><span>HTTP service</span></div>
+              <div class="ops-node ops-incident"><i></i><span>Incident queue</span></div>
+            </div>
+            <div class="ops-status">
+              <span class="ops-indicator" aria-hidden="true"></span>
+              <span data-ops-status>Resolved · HTTP check passed</span>
+              <button class="ops-pause" type="button" hidden>Pause animation</button>
+            </div>
+            <span class="sr">The monitor checks an HTTP service. A failed check opens an incident. A successful check resolves it.</span>
+          </figure>
+        </div>
+        <div class="hero-links">
+          <a href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="wk" id="work">
+        <h2>Selected work.</h2>
+        <article class="pj">
+          <figure class="vis">
+            <div class="deferred-photo" style="--ratio: 720 / 581">
+              <template
+                ><img
+                  alt="StudioOps dashboard, frame from the actual demonstration"
+                  src="assets/images/studioops.webp"
+                  width="720"
+                  height="581"
+                  loading="lazy"
+                  decoding="async"></template>
+              <noscript
+                ><img
+                  alt="StudioOps dashboard, frame from the actual demonstration"
+                  src="assets/images/studioops.webp"
+                  width="720"
+                  height="581"
+                  loading="lazy"
+                  decoding="async"></noscript>
+            </div>
+            <figcaption>Recorded demonstration, lab environment</figcaption>
+          </figure>
+          <div class="tx">
+            <p class="tag">Python / SQLite / GitHub Actions</p>
+            <h3>StudioOps</h3>
+            <p>
+              A monitoring and incident-management lab for simulated creative
+              studio infrastructure. Detects service failures and tracks
+              recovery without duplicating open incidents.
+            </p>
+            <div class="ev">
+              <span><b>16</b>automated tests</span
+              ><span>Simulated services</span>
+            </div>
+            <a
+              class="lnk"
+              aria-label="Source &amp; documentation for StudioOps"
+              href="https://github.com/taborgamatias-code/StudioOps"
+              >Source &amp; documentation ↗</a
+            >
+            <details class="demo" id="studio-demo">
+              <summary>Try the failure and recovery simulation</summary>
+              <p class="cap">Browser simulation using a scripted HTTP check.</p>
+              <ol class="demo-fallback">
+                <li>A healthy check leaves the incident queue empty.</li>
+                <li>
+                  A failed check opens one critical incident. Repeated failures
+                  update that incident.
+                </li>
+                <li>A successful check after failure resolves it.</li>
+              </ol>
+              <div class="demo-controls" hidden>
+                <div class="actions">
+                  <button type="button" data-check="failure">Fail check</button>
+                  <button type="button" data-check="recovery" disabled>
+                    Recover service
+                  </button>
+                  <button type="button" data-check="reset">Reset</button>
+                </div>
+                <p class="demo-result" role="status">
+                  HTTP healthy. No incidents.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Watch the recorded lab demo</summary>
+              <video
+                id="vd"
+                data-poster="assets/images/studioops.webp"
+                aria-describedby="video-description"
+                width="1280"
+                height="1032"
+                aria-label="StudioOps dashboard demonstration"
+                controls
+                playsinline
+                preload="none"
+              >
+                <source src="assets/video/studioops.mp4" type="video/mp4">
+              </video>
+              <p class="cap" id="video-description">
+                30-second silent demonstration: healthy services, HTTP failure,
+                one critical incident, and recovery.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <article class="pj r">
+          <div class="vis">
+            <div class="pan">
+              <ol class="fl">
+                <li>
+                  <strong>Preflight</strong
+                  ><span>Protected-account checks</span>
+                </li>
+                <li>
+                  <strong>Verify</strong><span>Mailbox preservation</span>
+                </li>
+                <li>
+                  <strong>Cleanup</strong
+                  ><span>Gated licensing and membership changes</span>
+                </li>
+              </ol>
+              <p class="cap">
+                Workflow diagram, simulation. No live tenant connection.
+              </p>
+            </div>
+          </div>
+          <div class="tx">
+            <p class="tag">PowerShell / Entra ID / Bash / macOS</p>
+            <h3>Entra ZeroTouch</h3>
+            <p>
+              An offline identity lifecycle simulation with protected-account
+              checks, mailbox-preservation safeguards and read-only macOS
+              diagnostics.
+            </p>
+            <div class="ev">
+              <span><b>35</b>Pester tests</span
+              ><span><b>44</b>Bash assertions</span>
+            </div>
+            <a
+              class="lnk"
+              aria-label="Source &amp; documentation for Entra ZeroTouch"
+              href="https://github.com/taborgamatias-code/Entra-ZeroTouch-IAM-Toolkit"
+              >Source &amp; documentation ↗</a
+            >
+            <details class="demo" id="entra-demo">
+              <summary>Try the offline offboarding simulation</summary>
+              <p class="cap">
+                Synthetic account. All results are local to this page.
+              </p>
+              <ul class="demo-fallback">
+                <li>
+                  Standard account → verify shared mailbox → simulate licensing
+                  and membership cleanup.
+                </li>
+                <li>
+                  Mailbox conversion fails → licensing and membership cleanup
+                  blocked in this fixture.
+                </li>
+                <li>Protected account → preflight blocks the workflow.</li>
+              </ul>
+              <div class="demo-controls" hidden>
+                <label for="fixture">Scenario</label>
+                <select id="fixture">
+                  <option value="standard">Standard account</option>
+                  <option value="mailbox">Mailbox conversion fails</option>
+                  <option value="protected">Protected account</option>
+                </select>
+                <button type="button">Run simulation</button>
+                <p class="demo-result" role="status">
+                  Select a scenario and run the simulation.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <p class="cap">
+          Independent portfolio labs, developed with AI-assisted implementation
+          and iterative review. Project repositories document the technical
+          scope and limitations.
+        </p>
+      </section>
+
+      <section class="jr" id="journey">
+        <div class="jr-in">
+          <div class="stick">
+            <div class="globe-stage">
+              <canvas
+                id="gl"
+                hidden
+                tabindex="0"
+                role="img"
+                aria-label="Rotatable globe showing the route from La Paz to New York City"
+                aria-describedby="globe-help"
+              ></canvas>
+            </div>
+            <div class="ro">
+              <b
+                >La Paz <span aria-hidden="true">→</span
+                ><span class="sr"> to </span> New York City</b
+              >
+              <span>16.5° S, 68.2° W · 40.7° N, 74.0° W</span>
+            </div>
+            <div id="globe-controls" hidden>
+              <p class="cap" id="globe-help">
+                Drag to turn, or focus the globe and use the arrow keys.
+              </p>
+              <div class="actions">
+                <button
+                  type="button"
+                  data-turn="-18"
+                  aria-label="Rotate globe left"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  data-turn="18"
+                  aria-label="Rotate globe right"
+                >
+                  →
+                </button>
+                <button type="button" data-turn="reset">Reset view</button>
+              </div>
+            </div>
+          </div>
+          <div class="story">
+            <h2>Two cities.<br>One evolving story.</h2>
+            <p class="big">
+              I grew up in La Paz, Bolivia, and moved to New York at 19 to start
+              a new chapter.
+            </p>
+            <p>
+              After attending American Cooperative School, I began studying at
+              St. John's University in 2021. My path changed along the way,
+              eventually bringing cybersecurity and business together. Five
+              years later, I walked at commencement in 2026.
+            </p>
+            <p>
+              Living between two cultures has shaped how I approach new
+              environments: with curiosity, an openness to different
+              perspectives and a willingness to learn.
+            </p>
+            <ol class="tl">
+              <li>
+                <span>Before 2021</span>
+                <div>
+                  <strong>La Paz, Bolivia</strong>
+                  <p>American Cooperative School</p>
+                </div>
+              </li>
+              <li>
+                <span>2021–2026</span>
+                <div>
+                  <strong>St. John's University</strong>
+                  <p>Cybersecurity Systems, Business minor</p>
+                </div>
+              </li>
+              <li>
+                <span>2026</span>
+                <div>
+                  <strong>Commencement &amp; Dean's List</strong>
+                  <p>Spring 2026 academic recognition</p>
+                </div>
+              </li>
+            </ol>
+            <figure class="grad">
+              <div class="deferred-photo" style="--ratio: 1160 / 1398">
+                <template
+                  ><img
+                    alt="Matias holding flowers and a graduation cap at St. John’s commencement"
+                    width="1160"
+                    height="1398"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width:800px) 94vw, min(44vw,690px)"
+                    srcset="
+                      assets/images/commencement-480.webp   480w,
+                      assets/images/commencement-800.webp   800w,
+                      assets/images/commencement-1160.webp 1160w
+                    "
+                    src="assets/images/commencement-1160.webp"></template>
+                <noscript
+                  ><img
+                    alt="Matias holding flowers and a graduation cap at St. John’s commencement"
+                    width="1160"
+                    height="1398"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width:800px) 94vw, min(44vw,690px)"
+                    srcset="
+                      assets/images/commencement-480.webp   480w,
+                      assets/images/commencement-800.webp   800w,
+                      assets/images/commencement-1160.webp 1160w
+                    "
+                    src="assets/images/commencement-1160.webp"></noscript>
+              </div>
+              <figcaption>St. John's University, Commencement 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="xp" id="experience">
+        <h2>Career timeline.</h2>
+        <article class="job">
+          <span
+            ><time datetime="2026-07">Jul</time>–<time datetime="2026-10"
+              >Oct 2026</time
+            ><br>New York</span
+          >
+          <h3>Nagarro</h3>
+          <div>
+            <p class="r">
+              IT Service Desk Analyst / Associate Engineer, contract
+            </p>
+            <p>
+              Enterprise user support, identity and access provisioning,
+              incident and asset workflows, endpoint troubleshooting and
+              technical documentation.
+            </p>
+          </div>
+        </article>
+        <article class="job">
+          <span><time datetime="2023">2023</time><br>La Paz</span>
+          <h3>Wicom</h3>
+          <div>
+            <p class="r">IT support &amp; business operations experience</p>
+            <p>
+              Technical troubleshooting, user support, operational coordination
+              and digital information management.
+            </p>
+          </div>
+        </article>
+        <p class="sk">
+          Microsoft Entra ID, Active Directory, ServiceNow, Jira, Windows &amp;
+          macOS, TCP/IP &amp; DNS, Python, PowerShell &amp; Bash. English and
+          Spanish.
+        </p>
+      </section>
+
+      <section class="bd" id="beyond">
+        <h2>Beyond technology.</h2>
+        <figure class="park portrait-study">
+          <div class="deferred-photo" style="--ratio: 1365 / 2048">
+            <template>
+          <img
+            src="assets/images/portrait-680.webp"
+            srcset="
+              assets/images/portrait-400.webp 400w,
+              assets/images/portrait-680.webp 680w,
+              assets/images/portrait-960.webp 960w
+            "
+            sizes="(max-width: 680px) 90vw, 32vw"
+            width="1365"
+            height="2048"
+            alt="Matias in a white shirt against a blue-gray backdrop"
+            loading="lazy"
+            decoding="async"
+          >
+            </template>
+            <noscript>
+          <img
+            src="assets/images/portrait-680.webp"
+            srcset="
+              assets/images/portrait-400.webp 400w,
+              assets/images/portrait-680.webp 680w,
+              assets/images/portrait-960.webp 960w
+            "
+            sizes="(max-width: 680px) 90vw, 32vw"
+            width="1365"
+            height="2048"
+            alt="Matias in a white shirt against a blue-gray backdrop"
+            loading="lazy"
+            decoding="async"
+          >
+            </noscript>
+          </div>
+        </figure>
+        <div class="nt">
+          <p class="big">Technology, people &amp; the systems that connect them.</p>
+          <h3>Always curious. Always learning.</h3>
+          <p>
+            I'm drawn to business, film, music, culture and the ways new ideas
+            take shape. Technology is one part of that curiosity, not the whole
+            story.
+          </p>
+        </div>
+      </section>
+
+      <section class="ct" id="contact">
+        <h2>Let's connect.</h2>
+        <div class="contact-row">
+          <p>IT operations, cybersecurity and automation.<br>Based in New York City · English &amp; Spanish</p>
+          <div>
+            <a href="https://www.linkedin.com/in/andres-taborga/">LinkedIn ↗</a>
+            <a href="https://github.com/taborgamatias-code">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Matias Taborga, 2026</span></footer>
+  </body>
+</html>
