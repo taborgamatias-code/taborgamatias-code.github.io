@@ -65,7 +65,15 @@ let p = 0;
 let manualCenter;
 let coastlines = [];
 const routeCenter = [12.1, -71.1];
-const touchGlobe = matchMedia("(pointer: coarse)");
+const compactGlobe = matchMedia("(max-width: 800px), (pointer: coarse)");
+
+function updateGlobeHelp() {
+  $("#globe-help").textContent = compactGlobe.matches
+    ? "Scroll to follow the route. Tap the arrows to turn the globe."
+    : "Drag to turn, or focus the globe and use the arrow keys.";
+}
+
+updateGlobeHelp();
 
 function rotateGlobe(latitude, longitude) {
   const center = manualCenter || routeCenter;
@@ -290,8 +298,8 @@ function tick(force = false) {
   if (force) delete cv.dataset.ready;
   const vh = innerHeight,
     j = $(".jr-in").getBoundingClientRect();
-  const progress = touchGlobe.matches
-    ? (vh * 0.82 - stage.getBoundingClientRect().top) / (vh * 0.66)
+  const progress = compactGlobe.matches
+    ? (vh * 0.92 - stage.getBoundingClientRect().top) / (vh * 0.48)
     : (vh * 0.55 - j.top) / (j.height - vh * 0.5);
   p = Math.max(0, Math.min(1, progress));
   if (
@@ -325,7 +333,10 @@ const go = () => {
 };
 addEventListener("scroll", go, { passive: true });
 addEventListener("resize", () => tick(true));
-touchGlobe.addEventListener("change", () => tick(true));
+compactGlobe.addEventListener("change", () => {
+  updateGlobeHelp();
+  tick(true);
+});
 motion.addEventListener("change", (event) => {
   rm = event.matches;
   mv(0, 0);

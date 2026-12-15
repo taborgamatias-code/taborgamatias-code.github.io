@@ -1312,18 +1312,9 @@ footer {
   }
 }
 
-.globe-help-touch {
-  display: none;
-}
-@media (pointer: coarse) {
+@media (max-width: 800px), (pointer: coarse) {
   #gl {
     touch-action: auto;
     cursor: auto;
-  }
-  .globe-help-desktop {
-    display: none;
-  }
-  .globe-help-touch {
-    display: inline;
   }
 }
